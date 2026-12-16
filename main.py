@@ -18,7 +18,11 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main() -> None:
-    """Write the entry line, with a trailing newline, as UTF-8."""
+    """Write the entry line, with a trailing newline, as UTF-8.
+
+    The gate accepts 1 to 160 characters; this line is 124, tight
+    enough to land without explaining its own joke.
+    """
     assert 1 <= len(ENTRY) <= 160, "entry must be 1 to 160 characters"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
